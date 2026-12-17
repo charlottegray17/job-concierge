@@ -8,7 +8,19 @@ A personal research agent for your job search: twice a week it scans the sources
 
 ## Get your own
 
-You need a Claude account with the Google Sheets connector, and a Google account. No code, no API keys.
+There are two versions. Pick the one that suits you.
+
+| | **With Claude** | **No Claude needed** |
+|---|---|---|
+| You need | A Claude account with the Google Sheets connector | Just a Google account |
+| Finds roles by | Searching the web the way you would, including companies you've never heard of | Checking the job boards of companies on your watchlist, plus optional Adzuna search |
+| Explains each match | In plain English, tailored to your background | Lists what matched (title, place, keywords, pay) and any watch-outs |
+| Setup | Import two tabs, paste a prompt, schedule it | Paste one script, answer a questionnaire |
+| Runs | When you schedule it (I use Mon & Thu) | Every morning, with an email digest |
+
+### Option 1: With Claude
+
+No code and no API keys.
 
 1. **Make the sheet.** Create a new Google Sheet with two tabs named exactly `Search Criteria` and `Job Matches`. Import [`templates/search-criteria-tab.csv`](templates/search-criteria-tab.csv) into the first and [`templates/job-matches-tab.csv`](templates/job-matches-tab.csv) into the second (File → Import → Upload → Replace current sheet).
 2. **Fill in your criteria.** Work through the `Search Criteria` tab. [`templates/my-criteria.md`](templates/my-criteria.md) walks through each line with examples if you'd rather think it through on paper first. The lanes are the important part: two to six kinds of role you'd genuinely take.
@@ -16,6 +28,14 @@ You need a Claude account with the Google Sheets connector, and a Google account
 4. **Review, don't trust blindly.** Each run adds rows marked "To review". Read the watch-outs, apply to the ones you like, and update the Status column so you can see where everything stands. Delete the example rows after your first run.
 
 To change your search, edit the criteria tab. The next run follows it.
+
+### Option 2: No Claude needed
+
+A Google Apps Script that turns any Google Sheet into a job concierge. You get a setup questionnaire (a Google Form), a watchlist of companies you can add to from your phone, a daily search of their job boards (Greenhouse, Lever, Ashby and Workable), a fit score with reasons, automatic "Closed" marking, and a morning email digest.
+
+**[Setup guide → `no-claude/SETUP.md`](no-claude/SETUP.md)** · Script: [`no-claude/Code.gs`](no-claude/Code.gs)
+
+The trade-off: it only checks companies you tell it about. Add a free Adzuna key to search job ads from every employer too.
 
 ## The brief
 
@@ -52,6 +72,7 @@ Search Criteria tab ──▶ Claude scheduled task (Mon & Thu)
 - **Too many near-misses.** An avoid list (sales quotas, always-on availability, agencies that hide the employer) filters them before they reach the sheet.
 - **Padding.** Asking for "10 matches" got 10 matches, some weak. The volume rule now says fewer is fine and padding is never fine.
 - **Duplicates.** Each run reads what's already logged and skips any role and company it has seen.
+- **Not everyone has Claude.** A friend wanted the same thing, so I designed a version that runs on Google's free tools alone. A form replaces the criteria tab, a watchlist replaces web search, and rule-based scoring replaces Claude's judgement. The hard part was keeping it honest: it reads companies' own job boards, so a role it shows you is live that morning.
 
 ## What I learned
 
@@ -61,7 +82,9 @@ Search Criteria tab ──▶ Claude scheduled task (Mon & Thu)
 
 ## Built with
 
-Claude (scheduled tasks, web search and browsing) · Google Sheets connector · Google Sheets (HYPERLINK, Status tracking)
+**With Claude:** Claude (scheduled tasks, web search and browsing) · Google Sheets connector · Google Sheets (HYPERLINK, Status tracking)
+
+**No Claude needed:** Google Apps Script · Google Forms · public job-board feeds (Greenhouse, Lever, Ashby, Workable) · Adzuna API (optional) · Gmail digest
 
 ## Credit and licence
 
